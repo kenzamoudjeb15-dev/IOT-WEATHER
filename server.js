@@ -1,8 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const Reading = require("./models/Reading");
-const fetchWeather = require("./utils/fetchWeather");
-const readingRoutes = require("./routes/readingRoutes");
+const Reading = require("./Reading");
+const fetchWeather = require("./fetchWeather");
+const readingRoutes = require("./readingRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
