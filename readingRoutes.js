@@ -1,7 +1,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
-const Reading = require("../models/Reading");
-const fetchWeather = require("../utils/fetchWeather");
+const Reading = require("./Reading");
+const fetchWeather = require("./fetchWeather");
 
 const router = express.Router();
 
