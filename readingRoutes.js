@@ -11,9 +11,13 @@ router.post("/readings/fetch-now", async (req, res) => {
     const data = await fetchWeather();
     const reading = await Reading.create(data);
     res.status(201).json(reading);
-  } catch (err) {
-    console.error("fetch-now error:", err.message);
-    res.status(500).json({ error: "Failed to fetch weather data" });
+   } catch (err) {
+    console.error("fetch-now error:", err.response?.status, err.response?.data || err.message);
+    res.status(500).json({
+      error: "Failed to fetch weather data",
+      status: err.response?.status,
+      details: err.response?.data?.reason || err.message
+    });
   }
 });
 
